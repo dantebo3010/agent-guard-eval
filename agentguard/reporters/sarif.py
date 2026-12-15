@@ -33,7 +33,7 @@ def render_sarif_report(result: EvaluationResult) -> str:
                                 "uri": f"traces/{result.session_id}.json",
                             },
                             "region": {
-                                "startLine": finding.step_id or 1,
+                                "startLine": max(1, finding.step_id or 1),
                                 "startColumn": 1,
                             },
                         }
